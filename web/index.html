@@ -107,6 +107,7 @@
          min-width: 44px; min-height: 44px; margin: -.75rem -.75rem 0 -.5rem; border-radius: 10px; }
   .del:hover { color: var(--owe); }
   .bill.failed .title, .bill.failed .err { color: var(--owe); }
+  .amt s { display: block; font-size: .8em; font-weight: 400; color: var(--muted); text-align: right; }
   .skeleton { display: inline-block; width: 4.5rem; height: 1em; border-radius: 4px; background: linear-gradient(90deg, var(--soft), var(--line), var(--soft)); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
   @keyframes shimmer { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
@@ -307,6 +308,8 @@ let pendingId = null, timer = null;
 
 const isStale = e => Date.now() - parseInt(e.id) > 120000;  // id starts with ms timestamp
 const sumShares = () => Object.values(shares).reduce((a, v) => a + (parseFloat(v) > 0 ? parseFloat(v) : 0), 0);
+// bill amount; with a discount, the scanned total struck through under the new one
+const billAmt = e => `<span class="amt">${money(e.total)}${e.discount ? `<s aria-label="was">${money(e.gross)}</s>` : ''}</span>`;
 const splitText = e => e.shares
   ? (e.assign ? 'split by item: ' : 'split unequally: ') +Object.entries(e.shares).map(([n, c]) => `${esc(n)} ${money(c)}`).join(', ')
   : 'split with ' + e.members.map(esc).join(', ');
@@ -390,11 +393,12 @@ function render() {
   $('#bills').innerHTML = data.expenses.length ? data.expenses.map(e => {
     const stuck = e.status === 'processing' && isStale(e);
     const title = e.status === 'processing' ? (stuck ? 'Upload didn’t finish' : 'Reading bill…') : e.status === 'failed' ? 'Couldn’t read bill' : (e.vendor || 'Bill');
-    const right = e.status === 'done' ? `<span class="amt">${money(e.total)}</span>` : e.status === 'processing' && !stuck ? '<span class="skeleton"></span>' : '<span class="amt muted">—</span>';
+    const right = e.status === 'done' ? billAmt(e) : e.status === 'processing' && !stuck ? '<span class="skeleton"></span>' : '<span class="amt muted">—</span>';
     return `<div class="bill ${e.status === 'failed' || stuck ? 'failed' : ''}"><div class="info">
         <div class="title">${esc(title)}</div>
         <div class="muted">${e.date ? esc(e.date) + ' · ' : ''}paid by ${esc(e.payer)} · ${splitText(e)}${e.photo ? ` · <button class="link" data-photo="${esc(e.photo)}">photo</button>` : ''}${
-          e.status === 'done' && e.items.length ? ` · <button class="link" data-items="${esc(e.id)}">${e.assign ? 'edit item split' : `split by item (${e.items.length})`}</button>` : ''}</div>
+          e.status === 'done' && e.items.length ? ` · <button class="link" data-items="${esc(e.id)}">${e.assign ? 'edit item split' : `split by item (${e.items.length})`}</button>` : ''}${
+          e.status === 'done' && !e.vendor.startsWith('Settle-up') ? ` · <button class="link" data-disc="${esc(e.id)}">${e.discount ? money(e.discount) + ' off' : 'add discount'}</button>` : ''}</div>
         ${e.status === 'failed' ? `<div class="muted err">${esc(e.error)}</div>` : ''}
       </div>${right}<button class="del" data-del="${esc(e.id)}" aria-label="Delete ${esc(title)}" title="Delete">×</button></div>`;
   }).join('') : '<p class="empty">No bills yet.</p>';
@@ -481,7 +485,7 @@ async function showHistory() {
                   : '<div class="thumb none" aria-hidden="true">₹</div>'}
         <div class="info"><div class="title">${esc(title)}</div>
           <div class="muted">${esc(when)} · <a href="#${esc(e.group)}">${esc(e.group)}</a> · paid by ${esc(e.payer)}</div></div>
-        <span class="amt">${e.status === 'done' ? money(e.total) : '—'}</span>
+        ${e.status === 'done' ? billAmt(e) : '<span class="amt">—</span>'}
         <button class="del" data-hdel="${esc(e.group)}/${esc(e.id)}" aria-label="Delete ${esc(title)}" title="Delete">×</button></div>`;
   }).join('') : '<p class="empty">No bills yet in your groups.</p>';
 }
@@ -535,10 +539,11 @@ document.addEventListener('input', e => {
 });
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-remove],[data-toggle],[data-settle],[data-del],[data-mode],[data-photo],[data-leave],[data-hdel],[data-gdel],[data-items],[data-iassign],[data-close]');
+  const t = e.target.closest('[data-remove],[data-toggle],[data-settle],[data-del],[data-mode],[data-photo],[data-leave],[data-hdel],[data-gdel],[data-items],[data-iassign],[data-close],[data-disc]');
   if (!t) return;
   const d = t.dataset;
   if (d.items) openItems(d.items);
+  if (d.disc) discount(d.disc);
   if (d.iassign !== undefined) {
     const s = itemsAssign[d.iassign];
     s.has(d.name) ? s.delete(d.name) : s.add(d.name);
@@ -590,6 +595,21 @@ $('#deleteGroup').onclick = () => deleteGroup(group);
 
 $('#viewer').onclick = e => { if (e.target === $('#viewer')) $('#viewer').close(); };  // tap outside to close
 $('#itemsDlg').onclick = e => { if (e.target === $('#itemsDlg')) $('#itemsDlg').close(); };
+
+// ---------- discount ----------
+// Server works it out (₹ or % of the scanned total) and keeps the scanned total, so it can be changed or removed.
+async function discount(id) {
+  const e = data.expenses.find(x => x.id === id);
+  const typed = prompt(`Discount on ${e.vendor || 'this bill'} (bill total ${money(e.gross)}).
+Type rupees (e.g. 50) or a percent (e.g. 10%). 0 removes it.`,
+    e.discount ? (e.discount / 100).toString() : '');
+  if (typed === null || !typed.trim()) return;
+  try {
+    const r = await api(`/groups/${group}/expenses/${id}/discount`, { discount: typed.trim() });
+    status(r.discount ? `✓ ${money(r.discount)} off. New total ${money(r.total)}; everyone's share updated.` : '✓ Discount removed.');
+    await load();
+  } catch (err) { status(err.message, true); }
+}
 
 // ---------- split by item ----------
 let itemsBill = null, itemsAssign = [];  // assign[i] = Set of names who had item i

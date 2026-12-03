@@ -44,6 +44,7 @@ Roommates and friends share bills all the time: groceries, food orders, canteen 
 | 💸 **Who owes whom** | Balances are simplified into the fewest payments. *Settle* records a payment. |
 | 👥 **Multiple groups** | Be in many groups (room, trip, office), each with its own members. Switch from the dropdown. |
 | 🕘 **History** | Every bill from all your groups, newest first, with bill photos. |
+| 🏷️ **Discount** | Got a coupon or a discount not printed on the bill? Tap *add discount* on any bill and type ₹50 or 10%. The new total and everyone's share update instantly; the scanned total stays visible, struck through. |
 | ✍️ **Manual entry** | Type an amount for things without a bill. |
 | 🗑️ **Delete** | Delete a bill (and its photo), or a whole group for everyone (type its code to confirm). |
 | 📱 **Phone first** | Works in any phone browser over HTTPS. Dark mode supported. Typed drafts survive switching tabs. |
@@ -90,7 +91,7 @@ Step by step, when you scan a bill:
 
 | Service | Used for | Syllabus topic |
 |---|---|---|
-| **AWS Lambda** (Python 3.12) | 7 small functions, all in [`src/app.py`](src/app.py) | Serverless computing, FaaS |
+| **AWS Lambda** (Python 3.12) | 8 small functions, all in [`src/app.py`](src/app.py) | Serverless computing, FaaS |
 | **Amazon API Gateway** (HTTP API) | HTTPS entry point for the API **and** the website | Managed APIs |
 | **Amazon S3** | Website hosting + bill photo storage (photos auto-delete after 1 year) | Cloud object storage |
 | **Amazon Textract** | Reads total, shop, date and line items from bill photos (built in; active once AWS verifies the account) | AI / ML as a service |
@@ -101,7 +102,7 @@ Step by step, when you scan a bill:
 | **Amazon CloudFront** | CDN in front of the website: HTTPS and fast loading from Indian edge locations | Content delivery |
 
 <details>
-<summary><b>The 7 Lambda functions</b></summary>
+<summary><b>The 8 Lambda functions</b></summary>
 
 | Function | Trigger | Job |
 |---|---|---|
@@ -109,6 +110,7 @@ Step by step, when you scan a bill:
 | `process_bill` | S3 upload event | Read the photo with Textract (or Rekognition), save total and items |
 | `get_group` | `GET /groups/{group}` | Return members, bills (with photo links), balances, who-pays-whom |
 | `assign_items` | `POST /groups/{group}/expenses/{id}/items` | Save who had which item; recompute the split |
+| `set_discount` | `POST /groups/{group}/expenses/{id}/discount` | Take ₹ or % off a bill; shares are recomputed from the new total |
 | `delete_expense` | `DELETE /groups/{group}/expenses/{id}` | Delete one bill and its photo |
 | `delete_group` | `DELETE /groups/{group}` | Delete a group: all bills, members and photos |
 | `update_members` | `POST /groups/{group}/members` | Add or remove a person (atomic, so two phones can't overwrite each other) |
@@ -156,10 +158,11 @@ MoneyWise/
 ├── template.yaml        # every AWS resource (SAM / CloudFormation)
 ├── deploy.ps1           # one-command deploy + website upload
 ├── src/
-│   └── app.py           # all 7 Lambda functions + the splitting logic
+│   └── app.py           # all 8 Lambda functions + the splitting logic
 ├── web/
 │   └── index.html       # the entire website (one file, no frameworks)
 ├── test_app.py          # tests for reading bills, splitting and balances
+├── tests/bills/         # Rekognition output of real bills, used by the tests
 └── docs/screenshots/    # images used in this README
 ```
 
@@ -209,6 +212,7 @@ Base URL: `https://<api-id>.execute-api.ap-south-1.amazonaws.com`. All bodies ar
 | `POST` | `/expenses` | `{group, payer, members, weights?, amount?, note?}` | no `amount`: returns `uploadUrl` for the photo |
 | `POST` | `/groups/{group}/expenses/{id}/items` | `{assign: [["Asha"], ["Ben","Chen"], …]}` | one list of names per item |
 | `DELETE` | `/groups/{group}/expenses/{id}` | | deletes the bill and its photo |
+| `POST` | `/groups/{group}/expenses/{id}/discount` | `{discount: "50"}` or `{discount: "10%"}` | `"0"` removes it; must be less than the bill total |
 | `POST` | `/groups/{group}/members` | `{add: "Name"}` or `{remove: "Name"}` | |
 | `DELETE` | `/groups/{group}` | | deletes the whole group |
 
@@ -226,7 +230,9 @@ It checks the logic that matters most, without needing AWS:
 - extracting items from both Textract and Rekognition output (using the real layout of a scanned bill)
 - equal, unequal and item-wise splits always adding up to the exact paisa
 - balances and settle-up reaching zero
-- rejecting bad input (negative amounts, empty item assignments, wrong group codes)
+- three real restaurant bills that were once read wrong (wrong shop name, ₹980 instead of ₹4,163, cut-off item names, missing date)
+- discounts in ₹ and %, rounding to the paisa
+- rejecting bad input (negative amounts, empty item assignments, wrong group codes, discounts bigger than the bill)
 
 ## Cost
 
@@ -244,6 +250,7 @@ Tip: set a **Zero spend budget** (AWS Console → Budgets) to get an email if an
 
 - **No login.** Anyone with a group code can see and edit that group. Pick a code that's hard to guess.
 - **History is per device:** it lists the groups opened on that phone or browser.
-- **Rekognition fallback reads at most 100 words per photo**, so very long bills may lose items. Textract has no such limit.
+- **Rekognition reads at most 100 words per call.** When a bill hits that limit (long bills, watermarks), the photo is re-read in 4 horizontal bands so the Grand Total isn't lost. A very long bill (more than about 400 words) can still lose rows; Textract has no such limit.
+- **Totals:** *Grand Total / Net Amount / Total Amount* win over a plain *Total*, and *Sub Total* / *Total Qty* lines are ignored. If the bill has no total label, the biggest amount is used.
 - **Item detection is best effort** on crumpled or blurry bills. You can always fall back to an equal or unequal split.
 - **HTTPS:** S3 website hosting is HTTP-only and phone browsers refuse plain HTTP, so the site is served over HTTPS by CloudFront (origin: the S3 website endpoint, origin protocol HTTP only). The distribution was created in the console; the API Gateway link serves the same site as a backup.

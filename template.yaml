@@ -186,6 +186,17 @@ Resources:
           Type: HttpApi
           Properties: { ApiId: !Ref Api, Path: "/groups/{group}/expenses/{id}/items", Method: POST }
 
+  DiscountFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.set_discount
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Expenses }
+      Events:
+        Post:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: "/groups/{group}/expenses/{id}/discount", Method: POST }
+
   MembersFunction:
     Type: AWS::Serverless::Function
     Properties:

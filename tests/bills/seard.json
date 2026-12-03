@@ -1,0 +1,602 @@
+[
+{
+"Type": "LINE",
+"DetectedText": "SEAR'D Patiala",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0286,
+"Left": 0.3286,
+"Height": 0.0241,
+"Width": 0.2159
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "SCO 33, City Centre Market,",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0585,
+"Left": 0.2641,
+"Height": 0.028,
+"Width": 0.3429
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Patiala -147001",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0828,
+"Left": 0.3433,
+"Height": 0.023,
+"Width": 0.1884
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "GSTIN: 03LZRPS6184A2ZU",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1053,
+"Left": 0.2731,
+"Height": 0.0245,
+"Width": 0.3298
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "M: 9501118668",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1288,
+"Left": 0.3443,
+"Height": 0.0212,
+"Width": 0.1911
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Name:",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1721,
+"Left": 0.21,
+"Height": 0.0168,
+"Width": 0.0771
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Date: 02/12/26",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2197,
+"Left": 0.2109,
+"Height": 0.0183,
+"Width": 0.1875
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Dine In: 1",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2203,
+"Left": 0.442,
+"Height": 0.0198,
+"Width": 0.1298
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "15:46",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2424,
+"Left": 0.2119,
+"Height": 0.0146,
+"Width": 0.0693
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Cashier: biller",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2622,
+"Left": 0.21,
+"Height": 0.0176,
+"Width": 0.1699
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Bill No.: 14107",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2642,
+"Left": 0.4432,
+"Height": 0.0181,
+"Width": 0.1751
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Token No.: 24",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2849,
+"Left": 0.209,
+"Height": 0.0168,
+"Width": 0.1885
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Item",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3252,
+"Left": 0.21,
+"Height": 0.0161,
+"Width": 0.0566
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Price Amount",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3267,
+"Left": 0.5146,
+"Height": 0.0161,
+"Width": 0.1543
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Qty.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3274,
+"Left": 0.4395,
+"Height": 0.0176,
+"Width": 0.0439
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Chicken The Og",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3739,
+"Left": 0.2097,
+"Height": 0.0219,
+"Width": 0.1929
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 314.29 314.29",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3744,
+"Left": 0.4578,
+"Height": 0.0183,
+"Width": 0.2114
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Seard",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.397,
+"Left": 0.2109,
+"Height": 0.0168,
+"Width": 0.0723
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Paneer Honey Im 1 295.24 295.24",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4237,
+"Left": 0.2118,
+"Height": 0.0208,
+"Width": 0.4592
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Fried",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.446,
+"Left": 0.2119,
+"Height": 0.0176,
+"Width": 0.0605
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "2 361.90 723.80",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4723,
+"Left": 0.4587,
+"Height": 0.0195,
+"Width": 0.2134
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Chicken The Hot",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4753,
+"Left": 0.2119,
+"Height": 0.0168,
+"Width": 0.2017
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Mess",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4995,
+"Left": 0.2139,
+"Height": 0.0154,
+"Width": 0.0596
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Chicken Mac N",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5261,
+"Left": 0.2127,
+"Height": 0.018,
+"Width": 0.1791
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 323.81 323.81",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5218,
+"Left": 0.4625,
+"Height": 0.0204,
+"Width": 0.2088
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Cheese",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5488,
+"Left": 0.2136,
+"Height": 0.0177,
+"Width": 0.0893
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 190.48 190.48",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5723,
+"Left": 0.4635,
+"Height": 0.0199,
+"Width": 0.2116
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Onion Rings",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5762,
+"Left": 0.2135,
+"Height": 0.0231,
+"Width": 0.149
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "4",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6042,
+"Left": 0.4609,
+"Height": 0.0154,
+"Width": 0.0137
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "57.14 228.56",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6002,
+"Left": 0.5085,
+"Height": 0.0197,
+"Width": 0.1677
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Soft Drink",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6064,
+"Left": 0.2158,
+"Height": 0.0176,
+"Width": 0.123
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "57.14",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6299,
+"Left": 0.6094,
+"Height": 0.0168,
+"Width": 0.0684
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "2",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6328,
+"Left": 0.4629,
+"Height": 0.0154,
+"Width": 0.0117
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "28.57",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6298,
+"Left": 0.5074,
+"Height": 0.0183,
+"Width": 0.0692
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Dip",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6365,
+"Left": 0.2148,
+"Height": 0.022,
+"Width": 0.041
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Sub",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6746,
+"Left": 0.5332,
+"Height": 0.0168,
+"Width": 0.0449
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Total Qty: 12 Total",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6803,
+"Left": 0.3432,
+"Height": 0.0365,
+"Width": 0.238
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "2133.32",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6819,
+"Left": 0.5795,
+"Height": 0.0207,
+"Width": 0.0997
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "53.33",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7158,
+"Left": 0.6118,
+"Height": 0.0189,
+"Width": 0.0684
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "CGST@2.5 2.5%",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7184,
+"Left": 0.3726,
+"Height": 0.0244,
+"Width": 0.2081
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "53.33",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7378,
+"Left": 0.6136,
+"Height": 0.0195,
+"Width": 0.0687
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "SGST@2.5 2.5%",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7409,
+"Left": 0.3744,
+"Height": 0.0251,
+"Width": 0.2074
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Round off",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7854,
+"Left": 0.4448,
+"Height": 0.0174,
+"Width": 0.0942
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "+0.02",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7801,
+"Left": 0.6301,
+"Height": 0.0172,
+"Width": 0.0563
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Grand Total R 2240.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.799,
+"Left": 0.3627,
+"Height": 0.0308,
+"Width": 0.3247
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Paid via UPI",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.8333,
+"Left": 0.2123,
+"Height": 0.0174,
+"Width": 0.1154
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Thanks for Visiting Us!!",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.8674,
+"Left": 0.305,
+"Height": 0.0311,
+"Width": 0.2934
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Your feedback matters us most to",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.9171,
+"Left": 0.2373,
+"Height": 0.0364,
+"Width": 0.4298
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "improve ourselves. Please scan below",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.9396,
+"Left": 0.2117,
+"Height": 0.0425,
+"Width": 0.4829
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "to provide your feedback:",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.9677,
+"Left": 0.2887,
+"Height": 0.0323,
+"Width": 0.3304
+}
+}
+}
+]

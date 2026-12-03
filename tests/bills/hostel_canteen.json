@@ -1,0 +1,410 @@
+[
+{
+"Type": "LINE",
+"DetectedText": "Hostel Canteen",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0485,
+"Left": 0.2836,
+"Height": 0.0581,
+"Width": 0.5372
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Govt. P.G. College for Women, Panchkula (Haryana)",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1225,
+"Left": 0.2266,
+"Height": 0.0295,
+"Width": 0.7197
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Canteen Bill",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2168,
+"Left": 0.3717,
+"Height": 0.0359,
+"Width": 0.2597
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Bill No. : HC/2026/0329",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2858,
+"Left": 0.0469,
+"Height": 0.0339,
+"Width": 0.3193
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Table/Group: G-3",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2849,
+"Left": 0.6309,
+"Height": 0.0365,
+"Width": 0.291
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Date",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3309,
+"Left": 0.0469,
+"Height": 0.0208,
+"Width": 0.0605
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": ": 23 Nov 2026",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3301,
+"Left": 0.1504,
+"Height": 0.0226,
+"Width": 0.1885
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "No. of Persons: 4",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3301,
+"Left": 0.6357,
+"Height": 0.0226,
+"Width": 0.2422
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "S. No.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4056,
+"Left": 0.0518,
+"Height": 0.0208,
+"Width": 0.0742
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Particulars",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4048,
+"Left": 0.2266,
+"Height": 0.0226,
+"Width": 0.1543
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Rate (7)",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4048,
+"Left": 0.6377,
+"Height": 0.0269,
+"Width": 0.1084
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Amount (7)",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4048,
+"Left": 0.793,
+"Height": 0.0269,
+"Width": 0.1602
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Qty.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4056,
+"Left": 0.5049,
+"Height": 0.0269,
+"Width": 0.0586
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4682,
+"Left": 0.0771,
+"Height": 0.02,
+"Width": 0.0215
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Tea",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4682,
+"Left": 0.1797,
+"Height": 0.02,
+"Width": 0.0479
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "4 cups",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4665,
+"Left": 0.4961,
+"Height": 0.0261,
+"Width": 0.083
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "15.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4682,
+"Left": 0.6689,
+"Height": 0.02,
+"Width": 0.0703
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "60.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4682,
+"Left": 0.876,
+"Height": 0.0208,
+"Width": 0.0732
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "2.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.522,
+"Left": 0.0762,
+"Height": 0.0217,
+"Width": 0.0254
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "2 plates",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5203,
+"Left": 0.4912,
+"Height": 0.0278,
+"Width": 0.0977
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Veg Sandwich",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5162,
+"Left": 0.1786,
+"Height": 0.0335,
+"Width": 0.1856
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "40.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5229,
+"Left": 0.667,
+"Height": 0.02,
+"Width": 0.0732
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "80.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5229,
+"Left": 0.876,
+"Height": 0.0208,
+"Width": 0.0732
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "3.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5785,
+"Left": 0.0762,
+"Height": 0.0208,
+"Width": 0.0254
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Samosa",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5794,
+"Left": 0.1787,
+"Height": 0.0191,
+"Width": 0.0996
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "4 pcs",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5752,
+"Left": 0.5006,
+"Height": 0.0318,
+"Width": 0.0733
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "20.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5785,
+"Left": 0.668,
+"Height": 0.0208,
+"Width": 0.0732
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "80.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5785,
+"Left": 0.876,
+"Height": 0.0208,
+"Width": 0.0732
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Total Amount",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6645,
+"Left": 0.4609,
+"Height": 0.0235,
+"Width": 0.208
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "M 220.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6645,
+"Left": 0.8184,
+"Height": 0.0243,
+"Width": 0.1367
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Amount in words : Rupees Two Hundred Twenty Only.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7314,
+"Left": 0.0465,
+"Height": 0.0411,
+"Width": 0.6833
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Thank You! Visit Again.",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.833,
+"Left": 0.3561,
+"Height": 0.0287,
+"Width": 0.3044
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "An",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.8539,
+"Left": 0.7754,
+"Height": 0.0608,
+"Width": 0.126
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Canteen Incharge",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.9294,
+"Left": 0.7139,
+"Height": 0.0269,
+"Width": 0.2412
+}
+}
+}
+]

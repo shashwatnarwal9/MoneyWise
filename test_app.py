@@ -97,8 +97,41 @@ assert got["total"] == 33075, got
 assert got["items"] == [{"name": "Masala Dosa", "price": 12000}, {"name": "Paneer Paratha", "price": 7000},
                         {"name": "Cold Coffee", "price": 8000}, {"name": "Samosa", "price": 4500}], got["items"]
 # charges rows are not items; "Cardamom Tea" is (whole-word filter)
-rows = [["Cardamom Tea", "30.00"], ["Service Charge", "10.00"], ["CGST 2.5%", "1.50"], ["Grand Total", "41.50"], ["Pen", "5.00"]]
+rows = [(i / 10, 0.02, [(0.05, n), (0.6, p)]) for i, (n, p) in enumerate(
+    [("Cardamom Tea", "30.00"), ("Service Charge", "10.00"), ("CGST 2.5%", "1.50"), ("Grand Total", "41.50"), ("Pen", "5.00")])]
 assert app.items_from_rows(rows) == [{"name": "Cardamom Tea", "price": 3000}]
+
+# Real bills that were read wrong (Rekognition lines saved from the live app: tests/bills/*.json)
+import json, os  # noqa: E401,E402
+def real_bill(name):
+    return app.read_lines(json.load(open(os.path.join("tests", "bills", name + ".json"), encoding="utf-8")))
+# Dum Noorani: "Duplicate" header was taken as the shop; total came out as ₹980 (an item) because the
+# Grand Total was past Rekognition's 100-word cap. Saved from the banded read; "Total" under "Sub" is not the total.
+b = real_bill("dum_noorani")
+assert (b["vendor"], b["date"], b["total"]) == ("Dum Noorani - Patiala", "01/12/26", 416300), b
+assert [i["price"] for i in b["items"]] == [89500, 98000, 9500, 34500, 69500, 69500, 70000], b["items"]
+assert b["items"][0]["name"] == "Chicken Khazana Biryani" and b["items"][4]["name"] == "Paneer Yakhni Biryani", b["items"]
+# SEAR'D: item names wrap onto a 2nd line
+b = real_bill("seard")
+assert b["total"] == 224000 and [i["name"] for i in b["items"]] == [
+    "Chicken The Og Seard", "Paneer Honey Im Fried", "Chicken The Hot Mess", "Chicken Mac N Cheese",
+    "Onion Rings", "Soft Drink", "Dip"], b["items"]
+# Hostel Canteen: "23 Nov 2026" date; "Total Amount" row
+b = real_bill("hostel_canteen")
+assert (b["date"], b["total"], len(b["items"])) == ("23 Nov 2026", 22000, 3), b
+assert app.read_lines([line("Duplicate", .01), line("Tax Invoice", .03), line("Chai Point", .05)])["vendor"] == "Chai Point"
+
+# manual discount: rupees or percent of the bill total; must stay below the total
+assert app.parse_discount("50", 44050) == 5000
+assert app.parse_discount(" 10% ", 44050) == 4405  # half-up: 4405.0
+assert app.parse_discount("12.5%", 10001) == 1250  # 1250.125 -> 1250
+assert app.parse_discount("0", 100) == 0
+for bad in ("", "abc", "-5", "150%", "440.50", "NaN", None):
+    try:
+        app.parse_discount(bad, 44050)
+        raise AssertionError(f"should reject discount {bad!r}")
+    except ValueError:
+        pass
 
 # assign items -> weights -> split incl. tax: A had dosa+coffee, B paratha, samosa shared by A,B,C
 items = got["items"]

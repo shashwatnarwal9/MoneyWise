@@ -5,7 +5,7 @@ import os
 import re
 import time
 import uuid
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from urllib.parse import unquote_plus
 
 import boto3
@@ -83,56 +83,84 @@ def read_expense(doc):
 
 
 TOTAL_RE = re.compile(r"\b(grand\s*total|net\s*amount|amount\s*payable|net\s*payable|to\s*pay|total)\b", re.I)
+# labels that can only mean the final amount; they beat a plain "Total" (which may be the 2nd line of "Sub / Total")
+GRAND_RE = re.compile(r"\b(grand\s*total|net\s*(amount|payable|total)|(amount|total)\s*payable|to\s*pay|total\s*(amount|due)|bill\s*amount)\b", re.I)
+NOT_TOTAL_RE = re.compile(r"sub|qty|items|discount|saving", re.I)
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 MONEY_RE = re.compile(r"\d[\d,]*\.\d{2}\b")
-DATE_RE = re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")
+DATE_RE = re.compile(r"\b(\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{1,2}[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,-]*\d{2,4})\b", re.I)
+# header lines that are not the shop name ("Duplicate", "Tax Invoice", ...)
+NOT_VENDOR_RE = re.compile(r"^\W*(duplicate|original|copy|customer copy|tax invoice|invoice|bill|receipt|estimate|cash memo)"
+                           r"( bill| copy| receipt)?\W*$", re.I)
 NOT_ITEM_RE = re.compile(r"\b(c?gst|s?gst|tax|vat|cess|service|discount|round(ed)?|change|cash|card|upi|paid|amount|bill|"
                          r"date|time|tel|phone|mob|gstin|fssai|invoice|table|thank|qty|rate|price|items?|rs|inr)\b", re.I)
 MAX_ITEMS = 50
 
 
 def rows_of(lines):
-    """Group (text, box) lines sorted by Top into rows: lines whose vertical centres line up."""
+    """Group (text, box) lines sorted by Top into rows: lines whose vertical centres line up.
+    -> [(mid, height, [(left, text), ...] left to right)]"""
     rows = []
     for text, b in lines:
         mid = b["Top"] + b["Height"] / 2
         if rows and abs(rows[-1][0] - mid) < b["Height"] * 0.6:
-            rows[-1][1].append((b["Left"], text))
+            rows[-1][2].append((b["Left"], text))
         else:
-            rows.append([mid, [(b["Left"], text)]])
-    return [[t for _, t in sorted(cells)] for _, cells in rows]
+            rows.append([mid, b["Height"], [(b["Left"], text)]])
+    return [(mid, h, sorted(cells)) for mid, h, cells in rows]
 
 
 def items_from_rows(rows):
-    """Bill rows above the (sub)total: a name cell + an x.xx amount -> {name, price}. Last amount = line total."""
-    items = []
-    for cells in rows:
-        row = " ".join(cells)
+    """Bill rows above the (sub)total: a name cell + an x.xx amount -> {name, price}. Last amount = line total.
+    A words-only line right under an item, starting at the same left edge, continues its name
+    ("Chicken The Og" / "Seard" -> "Chicken The Og Seard")."""
+    items, prev = [], None  # prev = (left, mid) of the last item's name line
+    for mid, h, cells in rows:
+        row = " ".join(t for _, t in cells)
         if TOTAL_RE.search(row):
             break  # items end where totals begin
+        named = [(left, t) for left, t in cells if re.search(r"[A-Za-z]{2}", t)]
+        if not named:
+            continue
         money = MONEY_RE.findall(row)
-        # name = first cell with words, cut before its first number ("Paneer Paratha 1 x 70.00" -> "Paneer Paratha")
-        name = next((re.split(r"\s\d", c)[0].strip(" :-") for c in cells if re.search(r"[A-Za-z]{2}", c)), "")
-        if money and len(name) >= 2 and not NOT_ITEM_RE.search(name):
-            items.append({"name": name.strip()[:40], "price": to_cents(money[-1])})
+        left, text = named[0]
+        if not money and prev:  # maybe a wrapped name: take the cell lined up under the previous item's name
+            left, text = next(((l, t) for l, t in named if abs(l - prev[0]) < 0.02), named[0])
+        # cut before quantities/prices and (notes): "Paneer Paratha 1 x 70.00" -> "Paneer Paratha", "Biryani [serves 2-" -> "Biryani"
+        name = re.split(r"\s\d|[(\[]", text)[0].strip(" :-")
+        ok = len(name) >= 2 and not NOT_ITEM_RE.search(name)
+        if money:
+            prev = None
+            if ok:
+                items.append({"name": name[:40], "price": to_cents(money[-1])})
+                prev = (left, mid)
+        elif ok and prev and abs(left - prev[0]) < 0.02 and mid - prev[1] < 1.8 * h:
+            items[-1]["name"] = (items[-1]["name"] + " " + name)[:40]
+            prev = (left, mid)
     return items[:MAX_ITEMS]
 
 
 def read_lines(detections):
-    """Rekognition DetectText -> vendor, date, total. Pairs a 'TOTAL' label with amounts on the same row."""
+    """Rekognition DetectText -> vendor, date, total, items. Pairs a total label with the amounts on its row;
+    'Grand Total' / 'Net Amount' beat a plain 'Total'."""
     lines = sorted(((d["DetectedText"], d["Geometry"]["BoundingBox"]) for d in detections if d["Type"] == "LINE"),
                    key=lambda l: l[1]["Top"])
-    totals = []
-    for text, box in lines:
-        if TOTAL_RE.search(text) and "sub" not in text.lower():
-            mid = box["Top"] + box["Height"] / 2
-            row = [t for t, b in lines if abs(b["Top"] + b["Height"] / 2 - mid) < box["Height"] and b["Left"] >= box["Left"]]
-            totals += [to_cents(n) for t in row for n in NUM_RE.findall(t)]
-    if not totals:  # ponytail: no labelled total -> biggest x.xx amount on the bill; usually the total
-        totals = [to_cents(m) for t, _ in lines for m in MONEY_RE.findall(t)]
+
+    def amounts_labelled(label):
+        out = []
+        for text, box in lines:
+            if label.search(text) and not NOT_TOTAL_RE.search(text):
+                mid = box["Top"] + box["Height"] / 2
+                row = [t for t, b in lines if abs(b["Top"] + b["Height"] / 2 - mid) < box["Height"] and b["Left"] >= box["Left"]]
+                out += [to_cents(n) for t in row for n in NUM_RE.findall(t)]
+        return out
+
+    # ponytail: no labelled total -> biggest x.xx amount on the bill; usually the total
+    totals = amounts_labelled(GRAND_RE) or amounts_labelled(TOTAL_RE) or [
+        to_cents(m) for t, _ in lines for m in MONEY_RE.findall(t)]
     date = next((m.group() for t, _ in lines if (m := DATE_RE.search(t))), "")
-    # ponytail: Rekognition reads max 100 words, so long bills can lose rows; items are a best effort
-    return {"vendor": lines[0][0][:60] if lines else "", "date": date, "total": max(totals, default=None),
+    vendor = next((t for t, _ in lines if re.search(r"[A-Za-z]{3}", t) and not NOT_VENDOR_RE.search(t)), "")
+    return {"vendor": vendor[:60], "date": date, "total": max(totals, default=None),
             "items": items_from_rows(rows_of(lines))}
 
 
@@ -183,6 +211,22 @@ def settle(net):
         i += debt[i][0] == 0
         j += cred[j][0] == 0
     return out
+
+
+def parse_discount(text, total):
+    """'50' (rupees) or '10%' (of the bill total) -> paise off. 0 removes the discount."""
+    text = str(text if text is not None else "").strip().replace(",", "")
+    pct = text.endswith("%")
+    try:
+        d = Decimal(text.rstrip("%").strip() or "x")
+    except InvalidOperation:
+        raise ValueError("Enter a discount like 50 or 10%")
+    if not d.is_finite() or d < 0 or (pct and d > 100):
+        raise ValueError("Enter a discount like 50 or 10%")
+    cents = int((total * d / 100 if pct else d * 100).quantize(Decimal(1), ROUND_HALF_UP))
+    if cents >= total:
+        raise ValueError("The discount must be less than the bill total")
+    return cents
 
 
 def validate(body):
@@ -272,6 +316,27 @@ def _update(group, eid, **attrs):
         print(f"skip update: {group}/{eid} was deleted")
 
 
+BANDS = 4
+
+
+def detect_text(obj):
+    """Rekognition DetectText. It returns at most 100 words per call, and a long bill (plus any watermark)
+    has more: the Grand Total gets cut off. Then re-read the photo in horizontal bands; each band gets its
+    own 100 words. Bands overlap a little; a line is kept by the band its centre falls in."""
+    found = rekognition.detect_text(Image=obj)["TextDetections"]
+    if sum(d["Type"] == "WORD" for d in found) < 100:
+        return found
+    lines, step, pad = [], 1 / BANDS, 0.03
+    for k in range(BANDS):
+        top = max(0.0, k * step - pad)
+        roi = {"BoundingBox": {"Left": 0.0, "Top": top, "Width": 1.0, "Height": min(1.0 - top, step + 2 * pad)}}
+        for d in rekognition.detect_text(Image=obj, Filters={"RegionsOfInterest": [roi]})["TextDetections"]:
+            b = d["Geometry"]["BoundingBox"]
+            if d["Type"] == "LINE" and k * step <= b["Top"] + b["Height"] / 2 < (k + 1) * step:
+                lines.append(d)
+    return lines
+
+
 def process_bill(event, _ctx):
     """S3 ObjectCreated on bills/{group}/{id} -> Textract (or Rekognition if Textract is refused) -> DynamoDB."""
     for rec in event["Records"]:
@@ -289,8 +354,7 @@ def process_bill(event, _ctx):
             except ClientError as e:
                 if e.response["Error"]["Code"] not in ("SubscriptionRequiredException", "AccessDeniedException"):
                     raise
-                # ponytail: Rekognition reads max 100 words/image; very long bills may lose the total
-                data, engine = read_lines(rekognition.detect_text(Image=obj)["TextDetections"]), "rekognition"
+                data, engine = read_lines(detect_text(obj)), "rekognition"
             print(json.dumps({"key": key, "engine": engine, "extracted": data}))  # -> CloudWatch
             if not data["total"]:
                 raise ValueError("Couldn't find a total on this bill. Try a clearer photo or enter it manually.")
@@ -345,6 +409,23 @@ def assign_items(event, _ctx):
     return resp(200, {"ok": True})
 
 
+def set_discount(event, _ctx):
+    """POST /groups/{group}/expenses/{id}/discount {"discount": "50" | "10%"}: take money off a bill's total.
+    The scanned total is kept; everyone's share is recomputed from the new total in the same ratio."""
+    group, eid = event["pathParameters"]["group"].lower(), event["pathParameters"]["id"]
+    if not GROUP_RE.match(group) or not ID_RE.match(eid):
+        return resp(400, {"error": "Bad request"})
+    bill = table.get_item(Key={"groupId": group, "expenseId": eid}).get("Item")
+    if not bill or bill.get("status") != "done":
+        return resp(400, {"error": "Wait until the bill has been read"})
+    try:
+        cents = parse_discount(parse_body(event).get("discount"), int(bill["total"]))
+    except ValueError as e:
+        return resp(400, {"error": str(e)})
+    _update(group, eid, discount=cents)
+    return resp(200, {"discount": cents, "total": int(bill["total"]) - cents})
+
+
 def delete_group(event, _ctx):
     """DELETE /groups/{group}: remove the group for everyone (bills, members, photos)."""
     group = event["pathParameters"]["group"].lower()
@@ -396,8 +477,11 @@ def get_group(event, _ctx):
     for i in items:
         if i["expenseId"] == META:
             continue
+        discount = int(i.get("discount", 0))
         e = {"id": i["expenseId"], "payer": i["payer"], "members": i["members"], "status": i["status"],
-             "total": int(i["total"]) if "total" in i else None, "vendor": i.get("vendor", ""),
+             # total = what's split (after any discount); gross = the total as read off the bill
+             "total": int(i["total"]) - discount if "total" in i else None, "discount": discount,
+             "gross": int(i["total"]) if "total" in i else None, "vendor": i.get("vendor", ""),
              "date": i.get("date", ""), "note": i.get("note", ""), "error": i.get("error", ""),
              "weights": i.get("weights"), "photo": None, "shares": None, "assign": i.get("assign"),
              "items": [{"name": it["name"], "price": int(it["price"])} for it in i.get("items", [])]}

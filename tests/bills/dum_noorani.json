@@ -1,0 +1,770 @@
+[
+{
+"Type": "LINE",
+"DetectedText": "Duplicate",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0352,
+"Left": 0.4736,
+"Height": 0.0161,
+"Width": 0.0928
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Dum Noorani - Patiala",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0525,
+"Left": 0.3852,
+"Height": 0.0179,
+"Width": 0.2704
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "M",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0659,
+"Left": 0.1908,
+"Height": 0.0151,
+"Width": 0.0225
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "A unit of Genesis Foods Sco 10 Raj",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0719,
+"Left": 0.3415,
+"Height": 0.0215,
+"Width": 0.3569
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "RAN",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0561,
+"Left": 0.1936,
+"Height": 0.0475,
+"Width": 0.0905
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Kamal Square Patiala, Punjab 147001",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0853,
+"Left": 0.3258,
+"Height": 0.0241,
+"Width": 0.3904
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Gst:03ABCPK2687A126 Fssai:",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.0984,
+"Left": 0.3578,
+"Height": 0.0319,
+"Width": 0.3188
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "12126681000034",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1214,
+"Left": 0.4305,
+"Height": 0.0196,
+"Width": 0.1858
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Name:",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1523,
+"Left": 0.3228,
+"Height": 0.0164,
+"Width": 0.0692
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Date: 01/12/26",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1919,
+"Left": 0.3232,
+"Height": 0.0154,
+"Width": 0.166
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Dine In: 3",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1939,
+"Left": 0.5251,
+"Height": 0.0149,
+"Width": 0.1169
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "NO",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.1674,
+"Left": 0.1924,
+"Height": 0.057,
+"Width": 0.0927
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "19:54",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2087,
+"Left": 0.3223,
+"Height": 0.0139,
+"Width": 0.0635
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Cashier: biller",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2242,
+"Left": 0.321,
+"Height": 0.017,
+"Width": 0.152
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Bill No.: 9560",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2259,
+"Left": 0.5262,
+"Height": 0.0165,
+"Width": 0.1469
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "СОБИ",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2254,
+"Left": 0.534,
+"Height": 0.0441,
+"Width": 0.2172
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Token No.: 17,",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2439,
+"Left": 0.3213,
+"Height": 0.0154,
+"Width": 0.1738
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "19, 24",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2625,
+"Left": 0.3209,
+"Height": 0.0164,
+"Width": 0.0751
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "A",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2418,
+"Left": 0.7539,
+"Height": 0.0368,
+"Width": 0.0522
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Item",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2966,
+"Left": 0.3203,
+"Height": 0.0132,
+"Width": 0.0498
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Qty. Price Amount",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.2893,
+"Left": 0.5234,
+"Height": 0.0256,
+"Width": 0.2168
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Chicken Khazana",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3362,
+"Left": 0.3174,
+"Height": 0.0154,
+"Width": 0.1895
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 895.00 895.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3291,
+"Left": 0.5409,
+"Height": 0.0245,
+"Width": 0.2031
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Biryani [serves 2-",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.354,
+"Left": 0.3171,
+"Height": 0.0189,
+"Width": 0.1978
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "DUM",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.336,
+"Left": 0.8001,
+"Height": 0.0311,
+"Width": 0.0488
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "3]",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.375,
+"Left": 0.3174,
+"Height": 0.0161,
+"Width": 0.0215
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "AN",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3654,
+"Left": 0.206,
+"Height": 0.0489,
+"Width": 0.0685
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Noor-E-Gulab",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3982,
+"Left": 0.3143,
+"Height": 0.0178,
+"Width": 0.1575
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "4 245.00 980.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3935,
+"Left": 0.5411,
+"Height": 0.0229,
+"Width": 0.2085
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "OORAI",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.3273,
+"Left": 0.7649,
+"Height": 0.0888,
+"Width": 0.1456
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "N Coca Cola",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4255,
+"Left": 0.2998,
+"Height": 0.0146,
+"Width": 0.127
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "95.00 95.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4204,
+"Left": 0.5873,
+"Height": 0.0199,
+"Width": 0.1632
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4285,
+"Left": 0.5459,
+"Height": 0.0125,
+"Width": 0.0098
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Noor Kokum",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4499,
+"Left": 0.3141,
+"Height": 0.0175,
+"Width": 0.1431
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 345.00 345.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4472,
+"Left": 0.5463,
+"Height": 0.0211,
+"Width": 0.207
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "DUM",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4279,
+"Left": 0.9065,
+"Height": 0.0325,
+"Width": 0.049
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Paneer Yakhni",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4769,
+"Left": 0.3133,
+"Height": 0.016,
+"Width": 0.1625
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 695.00 695.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4706,
+"Left": 0.547,
+"Height": 0.0317,
+"Width": 0.2164
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "NOORA",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4198,
+"Left": 0.8479,
+"Height": 0.1069,
+"Width": 0.1521
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Biryani (Half",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.4973,
+"Left": 0.3125,
+"Height": 0.0168,
+"Width": 0.1465
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "[Serves 2])",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5171,
+"Left": 0.3115,
+"Height": 0.0183,
+"Width": 0.1338
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Chicken Badshah",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5449,
+"Left": 0.3096,
+"Height": 0.0161,
+"Width": 0.2021
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "1 695.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5443,
+"Left": 0.5486,
+"Height": 0.0175,
+"Width": 0.1127
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "695.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5431,
+"Left": 0.6775,
+"Height": 0.0175,
+"Width": 0.0835
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "TM",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5453,
+"Left": 0.8537,
+"Height": 0.0176,
+"Width": 0.0255
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "(4 Pcs Boneless)",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5662,
+"Left": 0.3096,
+"Height": 0.0205,
+"Width": 0.1963
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Khamiri Roti",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5955,
+"Left": 0.3076,
+"Height": 0.0161,
+"Width": 0.1484
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "4 175.00 700.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5935,
+"Left": 0.5496,
+"Height": 0.0183,
+"Width": 0.2153
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Sub",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6372,
+"Left": 0.6162,
+"Height": 0.0161,
+"Width": 0.0459
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "ANI",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.5717,
+"Left": 0.7805,
+"Height": 0.0797,
+"Width": 0.1168
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Total Qty: 13",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6468,
+"Left": 0.4297,
+"Height": 0.0237,
+"Width": 0.1586
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "4405.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6466,
+"Left": 0.6706,
+"Height": 0.0178,
+"Width": 0.1001
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Total",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6592,
+"Left": 0.6064,
+"Height": 0.0161,
+"Width": 0.0557
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "TM",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6487,
+"Left": 0.9689,
+"Height": 0.0173,
+"Width": 0.0251
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Discount 10%(440.50)",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.6771,
+"Left": 0.4861,
+"Height": 0.0278,
+"Width": 0.2896
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "CGST@2.5 2.5%",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7024,
+"Left": 0.4597,
+"Height": 0.0234,
+"Width": 0.2096
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "99.11",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7031,
+"Left": 0.7061,
+"Height": 0.0168,
+"Width": 0.0693
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "SGST@2.5 2.5%",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7267,
+"Left": 0.4616,
+"Height": 0.023,
+"Width": 0.2087
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "99.11",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7256,
+"Left": 0.7078,
+"Height": 0.0182,
+"Width": 0.0699
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Round off",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7716,
+"Left": 0.5386,
+"Height": 0.0169,
+"Width": 0.0948
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "+0.28",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7682,
+"Left": 0.723,
+"Height": 0.0166,
+"Width": 0.0588
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Grand Total IM 4163.00",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.7872,
+"Left": 0.4536,
+"Height": 0.0268,
+"Width": 0.3282
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Good Food Choices Are Good",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.8327,
+"Left": 0.3608,
+"Height": 0.0268,
+"Width": 0.3642
+}
+}
+},
+{
+"Type": "LINE",
+"DetectedText": "Investments",
+"Geometry": {
+"BoundingBox": {
+"Top": 0.8566,
+"Left": 0.4653,
+"Height": 0.023,
+"Width": 0.1602
+}
+}
+}
+]
