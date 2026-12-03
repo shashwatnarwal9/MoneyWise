@@ -488,7 +488,7 @@ def get_group(event, _ctx):
         if i.get("photo"):
             e["photo"] = s3.generate_presigned_url("get_object", ExpiresIn=3600, Params={
                 "Bucket": os.environ["BUCKET"], "Key": f"bills/{group}/{i['expenseId']}"})
-        if e["weights"] and e["total"]:
+        if e["total"]:  # each person's share, equal or not, so the page can list them
             e["shares"] = split(e["total"], e["members"], e["weights"])
         expenses.append(e)
     net = balances(expenses)

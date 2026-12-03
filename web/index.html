@@ -108,6 +108,22 @@
   .del:hover { color: var(--owe); }
   .bill.failed .title, .bill.failed .err { color: var(--owe); }
   .amt s { display: block; font-size: .8em; font-weight: 400; color: var(--muted); text-align: right; }
+  .bill { flex-wrap: wrap; }
+  .bill .title { font-size: 1.02rem; white-space: normal; }  /* long shop names wrap instead of being cut off */
+  .bill .more { flex-basis: 100%; min-width: 0; }  /* shares + buttons get the full card width */
+  .bill > .amt { font-size: 1.02rem; font-weight: 700; }
+  .bill .meta b { color: var(--ink); font-weight: 600; }
+  /* who pays what: two columns of name + amount */
+  .shareList { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .15rem 1.1rem;
+               margin: .5rem 0 0; padding: .5rem .7rem; background: var(--bg); border-radius: 10px; font-size: .88rem; }
+  .shareList > span { display: flex; justify-content: space-between; gap: .5rem; min-width: 0; }
+  .shareList .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acts { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+  .act { position: relative; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px;
+         padding: .3rem .8rem; font-size: .84rem; font-weight: 600; cursor: pointer; }
+  .act::after { content: ""; position: absolute; inset: -6px -2px; }  /* 44px tap area, same look */
+  .act.on { border-color: var(--accent); color: var(--accent); }
+  @media (hover: hover) { .act:hover { border-color: var(--muted); } }
   .skeleton { display: inline-block; width: 4.5rem; height: 1em; border-radius: 4px; background: linear-gradient(90deg, var(--soft), var(--line), var(--soft)); background-size: 200% 100%; animation: shimmer 1.2s infinite; }
   @keyframes shimmer { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
@@ -168,7 +184,6 @@
     <div class="hero">
       <p class="lead">Snap the bill.<br>We'll do the maths.</p>
       <p class="muted">Upload a photo of any bill. Amazon Rekognition reads the total and items, and MoneyWise splits it across your group.</p>
-      <p class="muted"><small>Note: Amazon Textract isn't used yet because it's waiting on AWS account verification. Bills are read with Amazon Rekognition instead.</small></p>
     </div>
     <div class="card" id="myGroups" hidden>
       <h2>Your groups</h2>
@@ -310,9 +325,6 @@ const isStale = e => Date.now() - parseInt(e.id) > 120000;  // id starts with ms
 const sumShares = () => Object.values(shares).reduce((a, v) => a + (parseFloat(v) > 0 ? parseFloat(v) : 0), 0);
 // bill amount; with a discount, the scanned total struck through under the new one
 const billAmt = e => `<span class="amt">${money(e.total)}${e.discount ? `<s aria-label="was">${money(e.gross)}</s>` : ''}</span>`;
-const splitText = e => e.shares
-  ? (e.assign ? 'split by item: ' : 'split unequally: ') +Object.entries(e.shares).map(([n, c]) => `${esc(n)} ${money(c)}`).join(', ')
-  : 'split with ' + e.members.map(esc).join(', ');
 
 function status(msg, err = false) { $('#status').textContent = msg; $('#status').className = err ? 'err' : ''; }
 
@@ -344,7 +356,7 @@ async function load() {
   render();
   const p = pendingId && data.expenses.find(e => e.id === pendingId);
   if (p && p.status === 'done') {
-    status(`✓ ${money(p.total)}${p.vendor ? ' at ' + p.vendor : ''}, split ${p.shares ? 'unequally' : p.members.length + ' ways'}.`);
+    status(`✓ ${money(p.total)}${p.vendor ? ' at ' + p.vendor : ''}, split ${p.weights ? 'unequally' : p.members.length + ' ways'}.`);
     if (p.items.length) $('#status').insertAdjacentHTML('beforeend', ` ${p.items.length} items found: <button class="link" data-items="${esc(p.id)}">split by item</button>`);
     pendingId = null;
   }
@@ -394,13 +406,24 @@ function render() {
     const stuck = e.status === 'processing' && isStale(e);
     const title = e.status === 'processing' ? (stuck ? 'Upload didn’t finish' : 'Reading bill…') : e.status === 'failed' ? 'Couldn’t read bill' : (e.vendor || 'Bill');
     const right = e.status === 'done' ? billAmt(e) : e.status === 'processing' && !stuck ? '<span class="skeleton"></span>' : '<span class="amt muted">—</span>';
+    const done = e.status === 'done', settle = e.vendor.startsWith('Settle-up');
+    const how = e.assign ? 'split by item' : e.weights ? 'split unequally' : 'split equally';
+    const n = e.members.length;
+    const meta = [e.date && esc(e.date), `paid by <b>${esc(e.payer)}</b>`, done && !settle && `${how} · ${n} ${n === 1 ? 'person' : 'people'}`]
+      .filter(Boolean).join(' · ');
+    const list = done && !settle && e.shares ? `<div class="shareList" aria-label="Each person's share">${Object.entries(e.shares)
+      .map(([m, c]) => `<span><span class="nm">${esc(m)}</span><span class="amt">${money(c)}</span></span>`).join('')}</div>` : '';
+    const acts = [
+      e.photo && `<button class="act" data-photo="${esc(e.photo)}">View photo</button>`,
+      done && e.items.length && `<button class="act" data-items="${esc(e.id)}">${e.assign ? 'Edit item split' : `Split by item (${e.items.length})`}</button>`,
+      done && !settle && `<button class="act${e.discount ? ' on' : ''}" data-disc="${esc(e.id)}">${e.discount ? `Discount −${money(e.discount)}` : 'Add discount'}</button>`,
+    ].filter(Boolean).join('');
     return `<div class="bill ${e.status === 'failed' || stuck ? 'failed' : ''}"><div class="info">
         <div class="title">${esc(title)}</div>
-        <div class="muted">${e.date ? esc(e.date) + ' · ' : ''}paid by ${esc(e.payer)} · ${splitText(e)}${e.photo ? ` · <button class="link" data-photo="${esc(e.photo)}">photo</button>` : ''}${
-          e.status === 'done' && e.items.length ? ` · <button class="link" data-items="${esc(e.id)}">${e.assign ? 'edit item split' : `split by item (${e.items.length})`}</button>` : ''}${
-          e.status === 'done' && !e.vendor.startsWith('Settle-up') ? ` · <button class="link" data-disc="${esc(e.id)}">${e.discount ? money(e.discount) + ' off' : 'add discount'}</button>` : ''}</div>
+        <div class="muted meta">${meta}</div>
         ${e.status === 'failed' ? `<div class="muted err">${esc(e.error)}</div>` : ''}
-      </div>${right}<button class="del" data-del="${esc(e.id)}" aria-label="Delete ${esc(title)}" title="Delete">×</button></div>`;
+      </div>${right}<button class="del" data-del="${esc(e.id)}" aria-label="Delete ${esc(title)}" title="Delete">×</button>
+      ${list || acts ? `<div class="more">${list}${acts ? `<div class="acts">${acts}</div>` : ''}</div>` : ''}</div>`;
   }).join('') : '<p class="empty">No bills yet.</p>';
 }
 

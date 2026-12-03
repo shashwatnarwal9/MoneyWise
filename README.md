@@ -15,9 +15,9 @@ and keeps a running tally of who owes whom: **fully serverless**, practically fr
 
 **[🔗 Live app](https://dw0ogipq37qsd.cloudfront.net/)** · [Source code](https://github.com/shashwatnarwal9/MoneyWise) · [Backup link](https://wwvnnl82j1.execute-api.ap-south-1.amazonaws.com/) · [How it works](#-how-it-works) · [Run it yourself](#-run-it-yourself) · [API](#-api-reference)
 
-| Group | Split by item | History |
+| Bills and who owes whom | Split by item | History |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/group.png" width="230" alt="Group view"/> | <img src="docs/screenshots/split-by-item.png" width="230" alt="Split by item"/> | <img src="docs/screenshots/history.png" width="230" alt="History"/> |
+| <img src="docs/screenshots/group.png" width="230" alt="Bills with each person's share, and who owes whom"/> | <img src="docs/screenshots/split-by-item.png" width="230" alt="Split by item"/> | <img src="docs/screenshots/history.png" width="230" alt="History"/> |
 
 </div>
 
@@ -55,43 +55,15 @@ Roommates and friends share bills all the time: canteen meals, groceries, trips,
 | 🧾 | **Split by item** | Every item on the bill is read too. Tap who had what; shared items are split between those people, and tax is shared in proportion. |
 | ⚖️ | **Equal or unequal split** | Split equally, or unequally by ₹ amount or by parts (2 = double share). |
 | 💸 | **Who owes whom** | Balances are reduced to the fewest payments. *Settle* records a payment. |
+| 📋 | **Clear bill cards** | Every bill shows who paid, how it was split and each person's share, with *View photo*, *Split by item* and *Discount* buttons. |
 | 👥 | **Multiple groups** | Be in many groups (room, trip, office), each with its own members. |
 | 🕘 | **History** | Every bill from all your groups, newest first, with bill photos. |
+| 🏷️ | **Discount** | Got a coupon or a discount not printed on the bill? Tap *add discount* and type ₹50 or 10%. The total and everyone's share update; the scanned total stays visible, struck through. |
 | ✍️ | **Manual entry** | Type an amount for things without a bill. |
 | 🗑️ | **Delete** | Delete a bill (and its photo), or a whole group for everyone. |
 | 📱 | **Phone first** | Works in any phone browser over HTTPS, with dark mode. |
 
 ## 🔧 How it works
-
-![MoneyWise AWS architecture](docs/architecture.png)
-
-What happens when you scan a bill:
-
-1. **Load page:** CloudFront serves the website from S3 over HTTPS.
-2. **Create:** the app calls `POST /expenses`. `create_expense` saves the bill in DynamoDB as *processing* and returns a one-time upload link (a **presigned URL**, valid for 5 minutes).
-3. **Upload:** the phone shrinks the photo to about 2000 px and uploads it **straight to S3**. It never passes through a server.
-4. **Event:** S3 fires an `ObjectCreated` event, which starts `process_bill`. Nothing polls S3: this is the **event-driven** part.
-5. **Read:** `process_bill` sends the photo to **Textract** (`AnalyzeExpense`), which returns the shop, date, total and line items. If the account can't use Textract yet, the same function automatically uses **Rekognition** (`DetectText`) and rebuilds the bill's rows itself.
-6. **Save and show:** the result is saved on the bill in DynamoDB. The page refreshes every 1.5 s while a bill is processing, and `get_group` returns the bills, balances and who-pays-whom.
-
-> **Note:** Textract is currently waiting on AWS account verification, so bills are read by Rekognition for now. The code switches back to Textract on its own once the account is verified. No redeploy needed.
-
-## 🧩 AWS services
-
-| Service | Used for |
-|---|---|
-| 📷 **Scan or upload a bill** | *Take photo* opens the camera, *Upload photo* picks from your gallery. The total, shop name and date are read automatically. |
-| 🧾 **Split by item** | The individual items on the bill are read too. Tap who had what; shared items are split between those people, and tax is shared fairly. |
-| ⚖️ **Equal or unequal split** | Split equally between chosen people, or unequally by ₹ amount or by parts (2 = double share). |
-| 💸 **Who owes whom** | Balances are simplified into the fewest payments. *Settle* records a payment. |
-| 👥 **Multiple groups** | Be in many groups (room, trip, office), each with its own members. Switch from the dropdown. |
-| 🕘 **History** | Every bill from all your groups, newest first, with bill photos. |
-| 🏷️ **Discount** | Got a coupon or a discount not printed on the bill? Tap *add discount* on any bill and type ₹50 or 10%. The new total and everyone's share update instantly; the scanned total stays visible, struck through. |
-| ✍️ **Manual entry** | Type an amount for things without a bill. |
-| 🗑️ **Delete** | Delete a bill (and its photo), or a whole group for everyone (type its code to confirm). |
-| 📱 **Phone first** | Works in any phone browser over HTTPS. Dark mode supported. Typed drafts survive switching tabs. |
-
-## How it works
 
 ```mermaid
 flowchart LR
@@ -110,26 +82,29 @@ flowchart LR
         logs["CloudWatch Logs"]
     end
 
-    phone -- "page" --> cdn --> web
-    phone -- "1 · new bill" --> api --> create --> db
+    phone -- "1 · page" --> cdn --> web
+    phone -- "2 · new bill" --> api --> create --> db
     create -. "upload link" .-> phone
-    phone -- "2 · upload photo" --> bills
-    bills -- "3 · upload event" --> process
+    phone -- "3 · upload photo" --> bills
+    bills -- "4 · upload event" --> process
     process --> ocr
-    process -- "4 · total, items" --> db
-    phone -- "5 · refresh" --> api --> read --> db
+    process -- "5 · total, items" --> db
+    phone -- "6 · refresh" --> api --> read --> db
     process -.-> logs
 ```
 
-Step by step, when you scan a bill:
+What happens when you scan a bill:
 
-1. **Create:** the page asks the API for a new bill. `create_expense` saves it in DynamoDB as *processing* and returns a one-time upload link (a *presigned URL*, valid 5 minutes).
-2. **Upload:** the phone shrinks the photo to about 2000 px and uploads it straight to S3. It never passes through a server.
-3. **Event:** S3 fires an *ObjectCreated* event, which starts `process_bill`. This is the **event-driven** part: nothing polls S3.
-4. **Read:** `process_bill` sends the photo to **Textract** (`AnalyzeExpense`), which returns the shop, date, total and line items, and saves them on the bill. *Right now Textract is waiting on AWS account verification, so the same function automatically uses **Rekognition** (`DetectText`) and rebuilds the bill's rows itself. It switches back to Textract on its own once the account is verified.*
-5. **Show:** the page refreshes every 1.5 s while a bill is processing. `get_group` returns the bills, balances and who-pays-whom.
+1. **Load page:** CloudFront serves the website from S3 over HTTPS.
+2. **Create:** the app calls `POST /expenses`. `create_expense` saves the bill in DynamoDB as *processing* and returns a one-time upload link (a **presigned URL**, valid for 5 minutes).
+3. **Upload:** the phone shrinks the photo to about 2000 px and uploads it **straight to S3**. It never passes through a server.
+4. **Event:** S3 fires an `ObjectCreated` event, which starts `process_bill`. Nothing polls S3: this is the **event-driven** part.
+5. **Read:** `process_bill` sends the photo to **Textract** (`AnalyzeExpense`), which returns the shop, date, total and line items. If the account can't use Textract yet, the same function automatically uses **Rekognition** (`DetectText`) and rebuilds the bill's rows itself.
+6. **Save and show:** the result is saved on the bill in DynamoDB. The page refreshes every 1.5 s while a bill is processing, and `get_group` returns the bills, balances and who-pays-whom.
 
-## AWS services used
+> **Note:** Textract is currently waiting on AWS account verification, so bills are read by Rekognition for now. The code switches back to Textract on its own once the account is verified. No redeploy needed.
+
+## 🧩 AWS services
 
 | Service | Used for | Syllabus topic |
 |---|---|---|
@@ -176,7 +151,7 @@ A bill ID starts with its creation time in milliseconds, so bills sort newest-fi
 
 | Concept | Where it shows up in MoneyWise |
 |---|---|
-| **Serverless / FaaS** | No servers or containers: 7 Lambda functions run only when called and scale automatically |
+| **Serverless / FaaS** | No servers or containers: 8 Lambda functions run only when called and scale automatically |
 | **Event-driven architecture** | The S3 upload event, not the client, starts bill processing |
 | **AI/ML as a service** | Receipts read by Textract and Rekognition through an API, with no model training |
 | **Pay-per-use elasticity** | Lambda, API Gateway, DynamoDB on-demand, Textract and Rekognition all bill per request |
@@ -216,9 +191,7 @@ MoneyWise/
 │   └── index.html       # the entire website (one file, no frameworks)
 ├── test_app.py          # tests for reading bills, splitting and balances
 ├── tests/bills/         # Rekognition output of real bills, used by the tests
-└── docs/
-    ├── architecture.png # architecture diagram
-    └── screenshots/     # images used in this README
+└── docs/screenshots/    # images used in this README
 ```
 
 ## 🚀 Run it yourself
@@ -244,7 +217,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 ```
 The script runs `sam deploy`, writes the API URL into `web/config.js`, uploads the website to S3 and prints the `Site:` link.
 
-**4. Try it.** Open the printed link on your phone, make up a group code (e.g. `room-204`), add names and scan a bill.
+**4. Try it.** Open the printed link on your phone, make up a group code (e.g. `room-204`), add names and scan a bill. Tap **Share group** to send your roommates the link.
 
 **5. Add CloudFront (one time, in the console).** CloudFront → *Create distribution*:
 - *Single website configuration*, name `moneywise`
@@ -314,7 +287,7 @@ Within the AWS Free Tier, a hostel group's usage costs close to nothing:
 
 ## 🚧 Limitations and future work
 
-- **No login.** Anyone with a group code can see and edit that group. Pick a code that's hard to guess.
+- **No login.** Anyone with a group code can see and edit that group, so pick a code that's hard to guess. Per-person logins (Amazon Cognito) are future work.
 - **History is per device:** it lists the groups opened on that phone or browser.
 - **Rekognition reads at most 100 words per call.** When a bill hits that limit (long bills, watermarks), the photo is re-read in 4 horizontal bands so the Grand Total isn't lost. A very long bill (more than about 400 words) can still lose rows; Textract has no such limit.
 - **Totals:** *Grand Total / Net Amount / Total Amount* win over a plain *Total*, and *Sub Total* / *Total Qty* lines are ignored. If the bill has no total label, the biggest amount is used.
